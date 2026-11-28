@@ -108,9 +108,9 @@ export function parseStoredState(raw: string | null): AppState {
         })
       : [];
 
-    const preferences = isRecord(parsed["preferences"]) &&
-      (parsed["preferences"]["theme"] === "light" || parsed["preferences"]["theme"] === "dark")
-      ? { theme: parsed["preferences"]["theme"] }
+    const storedTheme = isRecord(parsed["preferences"]) ? parsed["preferences"]["theme"] : undefined;
+    const preferences: AppState["preferences"] = storedTheme === "light" || storedTheme === "dark"
+      ? { theme: storedTheme }
       : fallback.preferences;
 
     return {
@@ -129,6 +129,7 @@ export function parseStoredState(raw: string | null): AppState {
 type StoreContextValue = {
   state: AppState;
   hydrated: boolean;
+  setTheme: (theme: "light" | "dark") => void;
   completeLesson: (lessonId: string) => void;
   toggleBookmark: (bookmarkId: string) => void;
   recordQuiz: (result: QuizResult) => void;
@@ -199,10 +200,13 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const resetData = useCallback(() => setState(createEmptyAppState()), []);
+  const setTheme = useCallback((theme: "light" | "dark") => {
+    setState((current) => ({ ...current, preferences: { ...current.preferences, theme } }));
+  }, []);
 
   return (
     <StoreContext.Provider value={{
-      state, hydrated, completeLesson, toggleBookmark, recordQuiz,
+      state, hydrated, setTheme, completeLesson, toggleBookmark, recordQuiz,
       saveProduction, deleteProduction, saveWasteScenario, deleteWasteScenario, resetData,
     }}>
       {children}
