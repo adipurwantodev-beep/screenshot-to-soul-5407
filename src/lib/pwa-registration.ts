@@ -7,7 +7,9 @@ function isLovablePreview(hostname: string): boolean {
   const previewLabel = /^(?:id-preview|preview)(?:-[a-z0-9]+)?--.+$/i.test(firstLabel);
   const supportedPreviewDomain = /(?:^|\.)(?:lovable\.app|gpt-eng\.com|gptengineer\.run)$/i.test(hostname);
   const projectDevHost = /^project--.+-dev\.(?:lovable\.app|gpt-eng\.com|gptengineer\.run)$/i.test(hostname);
-  const brandedPreviewHost = /(?:^|\.)(?:lovableproject\.com|lovableproject-dev\.com|beta\.lovable\.dev)$/i.test(hostname);
+  const brandedPreviewHost = hostname === "lovableproject.com" || hostname.endsWith(".lovableproject.com") ||
+    hostname === "lovableproject-dev.com" || hostname.endsWith(".lovableproject-dev.com") ||
+    hostname === "beta.lovable.dev" || hostname.endsWith(".beta.lovable.dev");
   return (previewLabel && supportedPreviewDomain) || projectDevHost || brandedPreviewHost ||
     hostname === DELEGATED_PREVIEW_HOSTNAME;
 }
@@ -44,5 +46,16 @@ export async function registerAppServiceWorker(): Promise<void> {
     return;
   }
 
-  registerSW({ immediate: true });
+  registerSW({
+    immediate: true,
+    onRegisteredSW: (_scriptUrl, registration) => {
+      if (!registration || !("caches" in window)) return;
+      void (async () => {
+        const cache = await window.caches.open(`workbox-runtime-${registration.scope}`);
+        if (!(await cache.match(window.location.pathname))) {
+          await cache.add(window.location.pathname);
+        }
+      })().catch(() => undefined);
+    },
+  });
 }

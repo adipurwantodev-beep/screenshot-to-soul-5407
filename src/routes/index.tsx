@@ -1,23 +1,31 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BiogasApp } from "@/components/biogas-app";
+import { AppStoreProvider } from "@/lib/biogas-store";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Biogas Educational App | Learn Biogas Safely" },
+      {
+        name: "description",
+        content: "Explore beginner-friendly biogas lessons, interactive process diagrams, educational calculators, and a dedicated safety center.",
+      },
+      { property: "og:title", content: "Biogas Educational App | Learn Biogas Safely" },
+      {
+        property: "og:description",
+        content: "Explore beginner-friendly biogas lessons, interactive process diagrams, educational calculators, and a dedicated safety center.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <AppStoreProvider>
+      <BiogasApp />
+    </AppStoreProvider>
   );
 }
