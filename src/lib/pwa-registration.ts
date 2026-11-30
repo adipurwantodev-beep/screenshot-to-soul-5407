@@ -1,6 +1,6 @@
-import { registerSW } from "virtual:pwa-register";
+/// <reference types="vite-plugin-pwa/client" />
 
-const DELEGATED_PREVIEW_HOSTNAME = "";
+import { registerSW } from "virtual:pwa-register";
 
 function isLovablePreview(hostname: string): boolean {
   const firstLabel = hostname.split(".")[0] ?? "";
@@ -10,8 +10,7 @@ function isLovablePreview(hostname: string): boolean {
   const brandedPreviewHost = hostname === "lovableproject.com" || hostname.endsWith(".lovableproject.com") ||
     hostname === "lovableproject-dev.com" || hostname.endsWith(".lovableproject-dev.com") ||
     hostname === "beta.lovable.dev" || hostname.endsWith(".beta.lovable.dev");
-  return (previewLabel && supportedPreviewDomain) || projectDevHost || brandedPreviewHost ||
-    hostname === DELEGATED_PREVIEW_HOSTNAME;
+  return (previewLabel && supportedPreviewDomain) || projectDevHost || brandedPreviewHost;
 }
 
 async function unregisterAppWorkers(): Promise<void> {

@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Register offline support through `vite-plugin-pwa` and one guarded browser wrapper; keep workers out of dev and preview so stale caches cannot mask app changes.
+- Vitest aliases `virtual:pwa-register` to a test stub so browser service-worker tooling stays out of app tests.

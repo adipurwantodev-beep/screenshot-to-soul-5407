@@ -319,6 +319,7 @@ function LessonDetail({ lessonId, onBack, onOpenLesson, onStartQuiz }: { lessonI
   if (lessonId === "components") return <ExploreScreen initialTab="components" onBack={onBack} />;
   if (lessonId === "system-types") return <ExploreScreen initialTab="systems" onBack={onBack} />;
   const chapter = chapters.find((item) => item.id === lessonId) ?? chapters[0];
+  if (!chapter) return <EmptyState title="Lesson unavailable" detail="Return to the chapter list and choose another lesson." />;
   const lessonIndex = chapters.findIndex((item) => item.id === chapter.id);
   const questions = quizQuestions.filter((question) => question.chapterId === chapter.id).slice(0, 5);
   const completed = state.completedLessons.includes(chapter.id);
