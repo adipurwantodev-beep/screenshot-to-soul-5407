@@ -1,6 +1,7 @@
 /// <reference types="vite-plugin-pwa/client" />
 
 import { registerSW } from "virtual:pwa-register";
+import { Capacitor } from "@capacitor/core";
 
 function isLovablePreview(hostname: string): boolean {
   const firstLabel = hostname.split(".")[0] ?? "";
@@ -11,6 +12,19 @@ function isLovablePreview(hostname: string): boolean {
     hostname === "lovableproject-dev.com" || hostname.endsWith(".lovableproject-dev.com") ||
     hostname === "beta.lovable.dev" || hostname.endsWith(".beta.lovable.dev");
   return (previewLabel && supportedPreviewDomain) || projectDevHost || brandedPreviewHost;
+}
+
+type ServiceWorkerEnvironment = {
+  native: boolean;
+  production: boolean;
+  embedded: boolean;
+  preview: boolean;
+  disabled: boolean;
+};
+
+export function shouldRegisterAppServiceWorker(environment: ServiceWorkerEnvironment): boolean {
+  return !environment.native && environment.production && !environment.embedded && !environment.preview &&
+    !environment.disabled;
 }
 
 async function unregisterAppWorkers(): Promise<void> {
@@ -37,10 +51,15 @@ async function unregisterAppWorkers(): Promise<void> {
 
 export async function registerAppServiceWorker(): Promise<void> {
   const hostname = window.location.hostname.toLowerCase();
-  const blocked = !import.meta.env.PROD || window.self !== window.top || isLovablePreview(hostname) ||
-    new URLSearchParams(window.location.search).get("sw") === "off";
+  const allowed = shouldRegisterAppServiceWorker({
+    native: Capacitor.isNativePlatform(),
+    production: import.meta.env.PROD,
+    embedded: window.self !== window.top,
+    preview: isLovablePreview(hostname),
+    disabled: new URLSearchParams(window.location.search).get("sw") === "off",
+  });
 
-  if (blocked) {
+  if (!allowed) {
     await unregisterAppWorkers();
     return;
   }

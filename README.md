@@ -1,26 +1,30 @@
-# Screenshot To Soul
+# Biogas Educational App
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://screenshot-to-soul-5407.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/59533cd3-8ef9-4b14-9b5d-fa22c649ca8d).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Learn biogas fundamentals, explore digestion systems, compare educational production estimates, and review safety guidance. Progress and saved estimates stay on the device.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+```sh
+bun install
+bun run dev
+```
+
+Run the app tests with `bun run test`.
+
+## Android Studio
+
+Android Studio and its Android SDK are needed to build or run the native app. For the first setup, generate the Android project with:
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun run android:prepare
+bun run android:open
 ```
+
+After changing web app files, refresh the local assets and open the project with:
+
+```sh
+bun run android:sync
+bun run android:open
+```
+
+The Android Studio project is in `android/`. The sync command rebuilds the app’s bundled local assets; re-run it after web changes.
