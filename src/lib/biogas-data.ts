@@ -441,8 +441,9 @@ export const systemTypes = [
 ];
 
 export function getDailyFact(date: Date): string {
-  const dayOfYear = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 0)) / 86_400_000);
-  const index = (dayOfYear + date.getFullYear()) % dailyFacts.length;
+  const year = date.getUTCFullYear();
+  const dayOfYear = Math.floor((Date.UTC(year, date.getUTCMonth(), date.getUTCDate()) - Date.UTC(year, 0, 0)) / 86_400_000);
+  const index = (dayOfYear + year) % dailyFacts.length;
   return dailyFacts[index] ?? dailyFacts[0] ?? "Biogas is made through anaerobic digestion.";
 }
 

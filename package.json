@@ -7,7 +7,7 @@
     "dev": "vite dev",
     "build": "vite build",
     "build:dev": "vite build --mode development",
-    "android:prepare": "bun run build && cap add android",
+    "android:prepare": "bun run build && cap sync android",
     "android:sync": "bun run build && cap sync android",
     "android:open": "cap open android",
     "preview": "vite preview",
