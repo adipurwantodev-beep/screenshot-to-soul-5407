@@ -158,7 +158,12 @@ function StatTile({ label, value, note, icon: Icon }: { label: string; value: st
 }
 
 function DailyFact() {
-  const fact = getDailyFact(new Date());
+  const [fact, setFact] = useState(() => getDailyFact(new Date(0)));
+
+  useEffect(() => {
+    setFact(getDailyFact(new Date()));
+  }, []);
+
   const factIndex = dailyFacts.indexOf(fact);
   return (
     <Panel className="p-5">
